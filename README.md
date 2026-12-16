@@ -89,6 +89,31 @@ npm run build
 
 Deploy the generated `dist` directory to any static hosting provider. Before deployment, set the same `VITE_SUPABASE_*` environment variables in the hosting provider's build configuration.
 
+## Deploy on Vercel
+
+1. Sign in to [Vercel](https://vercel.com) with GitHub and select **Add New → Project**.
+2. Import the `Yaseen-Subhani-Shaik/DeepTrust` repository. Vercel detects Vite automatically.
+3. Confirm the build settings:
+
+   ```text
+   Build Command: npm run build
+   Output Directory: dist
+   ```
+
+4. In **Project Settings → Environment Variables**, add the following values from your Supabase project. Add them to the Production environment (and Preview if you use preview deployments).
+
+   ```text
+   VITE_SUPABASE_PROJECT_ID
+   VITE_SUPABASE_URL
+   VITE_SUPABASE_PUBLISHABLE_KEY
+   ```
+
+5. Select **Deploy**. Vercel provides a public `*.vercel.app` URL and deploys future pushes to `main` automatically.
+
+6. In Supabase, open **Authentication → URL Configuration**, set the **Site URL** to your Vercel URL, and add that same URL to **Redirect URLs**. This is required for account-confirmation emails to return users to the live app.
+
+> Do not add `LOVABLE_API_KEY` to Vercel. Keep it only in Supabase Edge Function secrets.
+
 ## Security notes
 
 - Do not commit real API keys or private Supabase service-role keys.
